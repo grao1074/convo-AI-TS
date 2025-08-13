@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_ELEVENLABS_API_KEY": "@elevenlabs_api_key",
+    "VITE_VOICE_AGENT_ID": "@voice_agent_id",
+    "VITE_USER_ID": "@user_id"
+  }
+}
